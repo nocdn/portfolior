@@ -156,7 +156,13 @@ function Home() {
               href="https://linkedin.com/in/bartek-bak"
               hoverColor="#0077B5"
             />
-            , or find me on <HoverLink text="X" href="https://x.com/nocdns" hoverColor="#000000" />{" "}
+            , or find me on{" "}
+            <HoverLink
+              text="X"
+              href="https://x.com/nocdns"
+              hoverColor="#000000"
+              darkHoverColor="#ffffff"
+            />{" "}
             and <HoverLink text="GitHub" href="https://github.com/nocdn" hoverColor="#0FBF3E" />.
           </p>
         </div>

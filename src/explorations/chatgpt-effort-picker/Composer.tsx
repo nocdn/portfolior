@@ -42,7 +42,7 @@ export function Composer() {
                 </span>
               </div>
               <div className="-mt-2.5 flex min-h-[calc(2rem+2*1.625rem)] items-stretch overflow-x-hidden px-2.5 [grid-area:primary]">
-                <div className="ep-scroll-fade max-h-[max(30svh,5rem)] min-h-0 flex-1 scroll-py-4 overflow-auto text-[#0d0d0d] [scrollbar-width:thin]">
+                <div className="ep-scroll-fade max-h-[max(30svh,5rem)] min-h-0 flex-1 scroll-py-4 [scrollbar-width:thin] overflow-auto text-[#0d0d0d]">
                   <PromptEditor />
                 </div>
               </div>
@@ -55,7 +55,7 @@ export function Composer() {
                     <button
                       type="button"
                       aria-label="Start dictation"
-                      className={`${composerButton} min-h-9 w-9 after:absolute after:inset-y-0 after:-inset-x-1 after:content-['']`}
+                      className={`${composerButton} min-h-9 w-9 after:absolute after:-inset-x-1 after:inset-y-0 after:content-['']`}
                     >
                       <MicrophoneIcon className="size-5 shrink-0" />
                     </button>
@@ -64,7 +64,7 @@ export function Composer() {
                     <button
                       type="button"
                       aria-label="Start Voice"
-                      className="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-black text-white transition-colors duration-100 after:absolute after:inset-y-0 after:-inset-x-1 after:content-[''] hover:opacity-70"
+                      className="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-black text-white transition-colors duration-100 after:absolute after:-inset-x-1 after:inset-y-0 after:content-[''] hover:opacity-70"
                     >
                       <VoiceIcon className="size-5 shrink-0" />
                     </button>
@@ -112,7 +112,7 @@ const PromptEditor = memo(function PromptEditor() {
       autoCapitalize="sentences"
       spellCheck
       translate="no"
-      className="ep-editor mt-4 -translate-y-[0.5px] px-0 pt-0 pb-4 text-[16px] leading-[26px] font-normal break-words whitespace-break-spaces outline-none [font-feature-settings:'liga'_0] [font-variant-ligatures:none]"
+      className="ep-editor mt-4 -translate-y-[0.5px] px-0 pt-0 pb-4 [font-feature-settings:'liga'_0] text-[16px] leading-[26px] font-normal break-words whitespace-break-spaces outline-none [font-variant-ligatures:none]"
       onInput={syncPlaceholder}
     />
   )

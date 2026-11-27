@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react"
+import { useEffect, useRef, useState, type MouseEvent } from "react"
 import { TextMorph } from "torph/react"
 
 // Same link treatment as HoverLink, but the text is Torph-morph managed.
@@ -39,6 +39,7 @@ async function copyEmail() {
 export function EmailCopy() {
   const [hovered, setHovered] = useState(false)
   const [copied, setCopied] = useState(false)
+  const link = useRef<HTMLAnchorElement>(null)
   const timer = useRef<number | null>(null)
 
   useEffect(() => {
@@ -55,16 +56,33 @@ export function EmailCopy() {
     timer.current = window.setTimeout(() => setCopied(false), 1000)
   }
 
+  const overlapFades = () => {
+    // Torph creates the glyph animations after onAnimationStart returns.
+    queueMicrotask(() => {
+      for (const { effect } of link.current?.getAnimations({ subtree: true }) ?? []) {
+        if (!(effect instanceof KeyframeEffect)) continue
+        const { delay = 0 } = effect.getTiming()
+        if (delay <= 0 || !effect.getKeyframes().some((frame) => "opacity" in frame)) continue
+
+        // The entry delay equals the exit fade duration. Use it to crossfade.
+        effect.updateTiming({ delay: 0, duration: delay, easing: "ease-out" })
+      }
+    })
+  }
+
   return (
     <a
+      ref={link}
       href={`mailto:${EMAIL}`}
-      style={{ "--hover-color": "#000000" } as CSSProperties}
-      className="transition-colors duration-100 hover:text-(--hover-color)"
+      className="transition-colors duration-100 [--hover-color:#000000] hover:text-(--hover-color) dark:[--hover-color:#ffffff]"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onClick={handleClick}
     >
-      <TextMorph className="email-torph inline-block align-baseline! [font-kerning:none] [font-variant-ligatures:none]">
+      <TextMorph
+        className="email-torph inline-block align-baseline! [font-kerning:none] [font-variant-ligatures:none]"
+        onAnimationStart={overlapFades}
+      >
         {copied ? "copied" : hovered ? "copy" : "email"}
       </TextMorph>
     </a>

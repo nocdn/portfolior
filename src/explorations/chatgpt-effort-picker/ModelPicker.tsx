@@ -248,7 +248,7 @@ export function ModelPicker() {
         type="button"
         className={
           "relative flex h-9 cursor-pointer items-center gap-1.5 rounded-full ps-3.5 pe-3 text-[16px] leading-[26px] text-[#8f8f8f] outline-none select-none " +
-          "after:absolute after:inset-y-0 after:-inset-x-1 after:content-[''] hover:bg-black/5 active:bg-black/5 data-[state=open]:bg-black/5 " +
+          "after:absolute after:-inset-x-1 after:inset-y-0 after:content-[''] hover:bg-black/5 active:bg-black/5 data-[state=open]:bg-black/5 " +
           "[@media(hover:none)]:bg-black/5 [@media(hover:none)]:pe-3.5"
         }
         aria-haspopup="menu"
@@ -300,7 +300,7 @@ export function ModelPicker() {
                 tabIndex={-1}
                 className={
                   "ep-popover ep-font z-50 max-w-xs rounded-[24px] bg-white py-2.5 text-[#0d0d0d] antialiased outline-none " +
-                  "[corner-shape:superellipse(1.1)] shadow-[0_0_0_1px_#0000000a,0_2px_8px_0_#0000000a,0px_4px_80px_8px_#00000006]"
+                  "shadow-[0_0_0_1px_#0000000a,0_2px_8px_0_#0000000a,0px_4px_80px_8px_#00000006] [corner-shape:superellipse(1.1)]"
                 }
               >
                 <div className="flex w-[min(280px,calc(100vw-24px))] flex-col" role="group">
@@ -445,7 +445,9 @@ export function ModelPicker() {
                                               left: `calc(${tickPercent}% + ${13 - (tickPercent / 50) * 13}px)`,
                                             }}
                                           >
-                                            {locked ? <LockIcon className="size-4 shrink-0" /> : null}
+                                            {locked ? (
+                                              <LockIcon className="size-4 shrink-0" />
+                                            ) : null}
                                           </span>
                                         )
                                       })}

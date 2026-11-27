@@ -15,7 +15,6 @@
     "isolatedModules": true,
     "useDefineForClassFields": true,
     "noUncheckedSideEffectImports": true,
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     },
