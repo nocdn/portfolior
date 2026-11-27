@@ -57,6 +57,8 @@ export function EmailCopy() {
   }
 
   const overlapFades = () => {
+    if (!document.documentElement.classList.contains("dark")) return
+
     // Torph creates the glyph animations after onAnimationStart returns.
     queueMicrotask(() => {
       for (const { effect } of link.current?.getAnimations({ subtree: true }) ?? []) {
